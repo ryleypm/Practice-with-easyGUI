@@ -1,0 +1,120 @@
+import random 
+import easygui
+import json
+import os
+
+emailcode ="@"
+passwordcode = ("1234567890")
+yes = ""
+
+
+while True:
+    global emal
+    global email
+    email = easygui.enterbox("Enter email: ")
+    if emailcode not in email:
+     easygui.msgbox("invalid Email")
+    else:
+        easygui.msgbox("valid")
+        emal = True
+        email = email
+        break
+
+def create_password():
+    global passw
+    global password
+    while True:
+        password = easygui.passwordbox("Create a password: ")
+        if password.isalpha():
+            easygui.msgbox("Invalid Password, need at least 1 number")
+        elif len(password) < 8:
+            easygui.msgbox("Invalid Password, need at least 8 characters")
+        else:
+            easygui.msgbox("Valid password!")
+            passw = True
+            password = password
+            return password
+
+            
+
+user_password = create_password()
+
+def conpass():
+    global yes
+    global user_password
+    global conpass
+    while True:
+        confirmpass = easygui.passwordbox("Confirm password: ")
+        if confirmpass == user_password:
+            easygui.msgbox("Successful")
+            yes = True
+            conpass = True
+            break
+        else:
+            easygui.msgbox("Incorrect password, try again")
+            yes = False
+            user_password = create_password()
+
+conpass()
+
+def toDoList():
+    filename = "toDoList.json"
+    tasks = []
+
+    while True:
+        choice = easygui.buttonbox(
+            msg="What would you like to do?\nSelect an option below",
+            title="To-Do List",
+            choices=["View Tasks", "Add Task", "Remove Task", "Exit"]
+        )
+
+        if choice == "View Tasks":
+            if tasks:
+                easygui.textbox("Your Tasks:", "To-Do List", "\n".join(tasks))
+            else:
+                easygui.msgbox("No tasks yet!", "To-Do List")
+
+        elif choice == "Add Task":
+            task = easygui.enterbox("Enter a new task:", "Add Task")
+            if task:
+                tasks.append(task)
+                easygui.msgbox("Task added!", "To-Do List")
+
+        elif choice == "Remove Task":
+            if tasks:
+                task_to_remove = easygui.choicebox("Select a task to remove:", "Remove Task", tasks)
+                if task_to_remove:
+                    tasks.remove(task_to_remove)
+                    easygui.msgbox("Task removed!", "To-Do List")
+            else:
+                easygui.msgbox("No tasks to remove!", "To-Do List")
+
+        elif choice == "Exit":
+            login()
+
+    
+def login():
+    while True:
+        global logmal
+        logemail = easygui.enterbox("Enter email login: ")
+        if logemail == email:
+            print("email valid!")
+            logmal = True
+            break
+        else:
+            print("email is invalid")
+        
+    while True:
+        global logpassw
+        logpass = easygui.passwordbox("Enter Password login: ")
+        if logpass == password:
+            print("password valid!")
+            logpassw = True
+            break
+        else:
+            print("password is incorrect")
+if passw == True and emal == True and conpass == True:
+    login()
+
+if logpassw == True and logmal == True:
+    toDoList()
